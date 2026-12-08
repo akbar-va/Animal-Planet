@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="African Bush Elephant">
+  <defs>
+    <linearGradient id="eleSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="55%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#eleSky)"/>
+  <path d="M0 440 Q260 410 520 445 T800 430 L800 600 L0 600 Z" fill="#a16207"/>
+  <path d="M0 475 Q300 455 800 480 L800 600 L0 600 Z" fill="#713f12"/>
+  <!-- Elephant Body -->
+  <g fill="#64748b">
+    <ellipse cx="455" cy="335" rx="175" ry="120"/>
+    <!-- Legs -->
+    <rect x="330" y="395" width="54" height="120" rx="18"/>
+    <rect x="415" y="400" width="52" height="115" rx="18"/>
+    <rect x="520" y="395" width="54" height="120" rx="18"/>
+    <!-- Head -->
+    <circle cx="285" cy="275" r="88"/>
+    <!-- Large African Ear -->
+    <path d="M325 185 Q435 170 430 285 Q425 360 340 345 Z" fill="#475569"/>
+    <!-- Trunk -->
+    <path d="M210 278 Q170 345 192 420 Q205 452 232 438 Q242 425 224 410 Q205 360 240 305 Z"/>
+  </g>
+  <!-- Tusks -->
+  <path d="M235 322 Q175 350 155 305 Q185 325 235 308 Z" fill="#fefce8"/>
+  <!-- Eye -->
+  <circle cx="255" cy="256" r="8" fill="#0f172a"/>
+  <circle cx="257" cy="254" r="2.5" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="African Lion">
+  <defs>
+    <linearGradient id="lionBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="55%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <radialGradient id="lionSun" cx="75%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#lionBg)"/>
+  <rect width="800" height="600" fill="url(#lionSun)"/>
+  <path d="M0 470 Q220 440 460 475 T800 460 L800 600 L0 600 Z" fill="#291205" opacity="0.65"/>
+  <!-- Lion Mane -->
+  <path d="M400 105 L445 125 L495 118 L525 162 L568 185 L562 238 L585 288 L552 335 L558 388 L508 422 L470 465 L400 482 L330 465 L292 422 L242 388 L248 335 L215 288 L238 238 L232 185 L275 162 L305 118 L355 125 Z" fill="#5c280a"/>
+  <path d="M400 135 L438 152 L480 148 L502 185 L536 205 L530 248 L548 292 L520 330 L522 372 L480 400 L448 432 L400 446 L352 432 L320 400 L278 372 L280 330 L252 292 L270 248 L264 205 L298 185 L320 148 L362 152 Z" fill="#7c360e"/>
+  <!-- Ears -->
+  <circle cx="310" cy="185" r="28" fill="#d9822b"/>
+  <circle cx="310" cy="185" r="14" fill="#451a03"/>
+  <circle cx="490" cy="185" r="28" fill="#d9822b"/>
+  <circle cx="490" cy="185" r="14" fill="#451a03"/>
+  <!-- Face -->
+  <ellipse cx="400" cy="285" rx="108" ry="118" fill="#e59a3c"/>
+  <ellipse cx="400" cy="332" rx="64" ry="52" fill="#f3c178"/>
+  <!-- Eyes -->
+  <ellipse cx="352" cy="258" rx="16" ry="11" fill="#291205"/>
+  <ellipse cx="448" cy="258" rx="16" ry="11" fill="#291205"/>
+  <circle cx="355" cy="256" r="5" fill="#fde68a"/>
+  <circle cx="451" cy="256" r="5" fill="#fde68a"/>
+  <!-- Nose & Mouth -->
+  <path d="M376 306 L424 306 L400 334 Z" fill="#3f1708"/>
+  <path d="M400 334 L400 356 M400 356 Q378 372 360 356 M400 356 Q422 372 440 356" stroke="#3f1708" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Whiskers -->
+  <g stroke="#fffbeb" stroke-width="2" opacity="0.65">
+    <line x1="340" y1="328" x2="270" y2="318"/>
+    <line x1="340" y1="340" x2="268" y2="344"/>
+    <line x1="460" y1="328" x2="530" y2="318"/>
+    <line x1="460" y1="340" x2="532" y2="344"/>
+  </g>
+</svg>

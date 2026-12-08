@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Animal Planet{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-badge">AP</span>
+                <span class="brand-text">Animal Planet</span>
+            </a>
+            <nav class="site-nav">
+                <a href="{{ url_for('index') }}">Explore</a>
+                <a href="{{ url_for('index', category='Mammals') }}">Mammals</a>
+                <a href="{{ url_for('index', category='Birds') }}">Birds</a>
+                <a href="{{ url_for('index', category='Marine') }}">Marine</a>
+                <a href="{{ url_for('api_animals') }}" class="nav-api">API</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p><strong>Animal Planet</strong> — Wildlife Field Guide</p>
+            <p class="footer-note">Built with Flask &amp; local wildlife imagery.</p>
+        </div>
+    </footer>
+</body>
+</html>

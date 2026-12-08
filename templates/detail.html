@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}{{ animal.name }} — Animal Planet{% endblock %}
+
+{% block content %}
+<section class="container detail-section">
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Back to all species</a>
+
+    <div class="detail-layout">
+        <div class="detail-media">
+            <img src="{{ url_for('static', filename=animal.image) }}" alt="{{ animal.name }}">
+        </div>
+
+        <div class="detail-info">
+            <div class="detail-badges">
+                <span class="category-pill">{{ animal.category }}</span>
+                <span class="status-badge status-{{ animal.conservation_status|lower|replace(' ', '-') }}">
+                    {{ animal.conservation_status }}
+                </span>
+            </div>
+
+            <h1>{{ animal.name }}</h1>
+            <p class="detail-scientific">{{ animal.scientific_name }}</p>
+            <p class="detail-summary">{{ animal.summary }}</p>
+
+            <dl class="stats-grid">
+                <div class="stat-item">
+                    <dt>Habitat</dt>
+                    <dd>{{ animal.habitat }}</dd>
+                </div>
+                <div class="stat-item">
+                    <dt>Diet</dt>
+                    <dd>{{ animal.diet }}</dd>
+                </div>
+                <div class="stat-item">
+                    <dt>Lifespan</dt>
+                    <dd>{{ animal.lifespan }}</dd>
+                </div>
+                <div class="stat-item">
+                    <dt>Conservation</dt>
+                    <dd>{{ animal.conservation_status }}</dd>
+                </div>
+            </dl>
+
+            <div class="facts-box">
+                <h2>Wild Facts</h2>
+                <ul>
+                    {% for fact in animal.facts %}
+                    <li>{{ fact }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    {% if related %}
+    <section class="related-section">
+        <h2>Explore More Species</h2>
+        <div class="related-grid">
+            {% for item in related %}
+            <a href="{{ url_for('animal_detail', slug=item.slug) }}" class="related-card">
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}">
+                <div class="related-card-body">
+                    <h3>{{ item.name }}</h3>
+                    <span>{{ item.category }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</section>
+{% endblock %}

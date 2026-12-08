@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Animal Planet — Wildlife Field Guide{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <img src="{{ url_for('static', filename='images/hero-savanna.svg') }}" alt="Golden hour African savanna landscape" class="hero-img">
+    <div class="hero-overlay">
+        <div class="container hero-content">
+            <span class="hero-eyebrow">Wildlife Encyclopedia</span>
+            <h1>Discover the Wild Wonders of Our Planet</h1>
+            <p>Explore habitats, conservation status, and fascinating facts about Earth's most iconic species.</p>
+            <form action="{{ url_for('index') }}" method="get" class="search-bar">
+                {% if active_category and active_category != 'All' %}
+                <input type="hidden" name="category" value="{{ active_category }}">
+                {% endif %}
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search species, habitats, or scientific names..."
+                    aria-label="Search animals"
+                >
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="container catalog-section">
+    <div class="catalog-toolbar">
+        <div class="filter-pills" role="navigation" aria-label="Animal categories">
+            {% for cat in categories %}
+            <a
+                href="{{ url_for('index', category=cat, q=search_query or None) }}"
+                class="pill {% if active_category.lower() == cat.lower() %}active{% endif %}"
+            >
+                {{ cat }}
+            </a>
+            {% endfor %}
+        </div>
+        <p class="result-count">Showing {{ animals|length }} species</p>
+    </div>
+
+    {% if animals %}
+    <div class="animal-grid">
+        {% for animal in animals %}
+        <article class="animal-card">
+            <a href="{{ url_for('animal_detail', slug=animal.slug) }}" class="card-image-link">
+                <img
+                    src="{{ url_for('static', filename=animal.image) }}"
+                    alt="{{ animal.name }}"
+                    loading="lazy"
+                >
+                <span class="category-tag">{{ animal.category }}</span>
+            </a>
+            <div class="card-body">
+                <div class="card-header">
+                    <h2>
+                        <a href="{{ url_for('animal_detail', slug=animal.slug) }}">{{ animal.name }}</a>
+                    </h2>
+                    <span class="status-badge status-{{ animal.conservation_status|lower|replace(' ', '-') }}">
+                        {{ animal.conservation_status }}
+                    </span>
+                </div>
+                <p class="scientific-name">{{ animal.scientific_name }}</p>
+                <p class="card-summary">{{ animal.summary }}</p>
+                <div class="card-meta">
+                    <span><strong>Habitat:</strong> {{ animal.habitat }}</span>
+                    <a href="{{ url_for('animal_detail', slug=animal.slug) }}" class="read-more">View Profile &rarr;</a>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No matching species found</h2>
+        <p>Try clearing your search or choosing a different category.</p>
+        <a href="{{ url_for('index') }}" class="btn-primary">Reset Filters</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
