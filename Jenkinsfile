@@ -12,15 +12,18 @@ pipeline {
         }
 
         stage('Install Dependencies') {
-            steps {
-                bat '''
-                    python --version
-                    python -m venv venv
-                    venv\\Scripts\\python -m pip install -r requirements.txt
-                    venv\\Scripts\\python -m pip install pytest
-                '''
-            }
-        }
+    steps {
+        bat '''
+            "C:\\Users\\DEVOPS\\AppData\\Local\\Python\\bin\\python.exe" --version
+
+            "C:\\Users\\DEVOPS\\AppData\\Local\\Python\\bin\\python.exe" -m venv venv
+
+            venv\\Scripts\\python -m pip install -r requirements.txt
+
+            venv\\Scripts\\python -m pip install pytest
+        '''
+    }
+}
 
         stage('Run Tests') {
             steps {
