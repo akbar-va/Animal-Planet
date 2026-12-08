@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -6,38 +7,36 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/USERNAME/REPOSITORY.git'
+                    url: 'https://github.com/akbar-va/Animal-Planet.git'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh '''
-                    python3 -m venv venv
-                    . venv/bin/activate
-                    pip install -r requirements.txt
+                bat '''
+                    python --version
+                    python -m venv venv
+                    venv\\Scripts\\python -m pip install -r requirements.txt
+                    venv\\Scripts\\python -m pip install pytest
                 '''
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    pytest test_app.py
+                bat '''
+                    venv\\Scripts\\python -m pytest -v
                 '''
             }
         }
 
         stage('Build Verification') {
             steps {
-                sh '''
-                    . venv/bin/activate
-                    python -m py_compile app.py
+                bat '''
+                    venv\\Scripts\\python -m py_compile app.py
                 '''
             }
         }
-
     }
 
     post {
